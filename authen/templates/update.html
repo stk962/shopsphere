@@ -1,0 +1,115 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<style>
+/* Container */
+.update-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 60px;
+}
+
+/* Card */
+.update-card {
+    width: 400px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Title */
+.update-card h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Input */
+.update-card input {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+/* Labels */
+label {
+    display: block;
+    text-align: left;
+    margin-left: 15px;
+    font-weight: bold;
+}
+
+/* Button */
+.update-btn {
+    width: 95%;
+    padding: 10px;
+    border: none;
+    background: #27ae60;
+    color: white;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.update-btn:hover {
+    background: #219150;
+}
+
+/* Message */
+.msg {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.success {
+    color: green;
+}
+
+.error {
+    color: red;
+}
+</style>
+
+<div class="update-container">
+    <div class="update-card">
+
+        <h2>✏️ Update Profile</h2>
+
+        <!-- Optional messages -->
+        {% if success %}
+            <p class="msg success">Profile updated successfully!</p>
+        {% endif %}
+
+        {% if error %}
+            <p class="msg error">{{ error }}</p>
+        {% endif %}
+
+        <form action="" method="POST">
+            {% csrf_token %}
+
+            <label>First Name:</label>
+            <input type="text" name="fname" placeholder="Enter first name" value="{{ request.user.first_name }}">
+
+            <label>Last Name:</label>
+            <input type="text" name="lname" placeholder="Enter last name" value="{{ request.user.last_name }}">
+
+            <label>Email:</label>
+            <input type="email" name="email" placeholder="Enter email" value="{{ request.user.email }}">
+
+            <label>Username:</label>
+            <input type="text" name="uname" placeholder="Enter username" value="{{ request.user.username }}">
+
+            <button type="submit" class="update-btn">Update</button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

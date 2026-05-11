@@ -1,0 +1,144 @@
+
+
+
+
+
+
+
+
+{% extends 'main.html' %}
+
+{% block content %}
+
+<style>
+/* Category Buttons */
+.category-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    margin-top: 10px;
+    
+}
+
+.category-bar form {
+    display: inline;
+}
+
+.category-bar input {
+    padding: 8px 15px;
+    border: none;
+    background: #3498db;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category-bar input:hover {
+    background: #2c80b4;
+}
+
+/* Product Grid */
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Product Card */
+.product-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    text-align: center;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Image */
+.product-card img {
+    width: 30%;
+    height: 50%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* Price */
+.price {
+    font-weight: bold;
+    color: #27ae60;
+}
+
+/* Button */
+.cart-btn {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 8px 15px;
+    background: #2c80b4;
+    color: white;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: 0.3s;
+    
+}
+
+.cart-btn:hover {
+    background: #cf711f;
+}
+
+/* Tags */
+.tag {
+    display: inline-block;
+    background: red;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+</style>
+
+<h3 class="category-bar">
+    {% for i in category %}
+    <form action="">
+        <input type="submit" value="{{i}}" name="cat">
+    </form>
+    {% endfor %}
+    <a href="{% url 'home' %}" class="cart-btn">All Products</a>
+</h3>
+
+{% if nomatch %}
+    <h2 style="text-align:center; color:red;">No products found!</h2>
+{% endif %}
+
+<div class="product-container">
+    {% for i in all_products %}
+    <div class="product-card">
+
+        {% if offer %}
+            <div class="tag">50% OFF</div>
+        {% endif %}
+
+        {% if trending %}
+            <div class="tag" style="background: green;">Trending</div>
+        {% endif %}
+
+        <img src="{{i.pimage.url}}" alt="">
+
+        <h3>{{i.pname}}</h3>
+        <p>{{i.pdesc}}</p>
+        <p class="price">₹{{i.price}}</p>
+
+        <a href="{% url 'add_to_cart' i.id %}" class="cart-btn">
+            Add to Cart
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

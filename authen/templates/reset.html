@@ -1,0 +1,106 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<style>
+/* Center layout */
+.reset-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 60px;
+}
+
+/* Card */
+.reset-card {
+    width: 350px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Title */
+.reset-card h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Input */
+.reset-card input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+/* Button */
+.reset-btn {
+    width: 95%;
+    padding: 10px;
+    border: none;
+    background: #3498db;
+    color: white;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.reset-btn:hover {
+    background: #2c80b4;
+}
+
+/* Error */
+.error {
+    color: red;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Label */
+label {
+    font-weight: bold;
+    display: block;
+    text-align: left;
+    margin-left: 10px;
+}
+</style>
+
+<div class="reset-container">
+    <div class="reset-card">
+
+        <h2>🔐 Reset Password</h2>
+
+        <!-- Custom error -->
+        {% if error %}
+            <p class="error">Old password is incorrect!</p>
+        {% endif %}
+
+        {% if pass %}
+            <h2>The password should be combination and min 8 char...!</h2>
+        {% endif %}
+
+        {{ error_pasw }}
+
+        <form action="" method="POST">
+            {% csrf_token %}
+
+            {% if new_pass %}
+                <label>New Password:</label>
+                <input type="password" name="new_pasw" placeholder="Enter new password">
+            {% else %}
+                <label>Old Password:</label>
+                <input type="password" name="old_pasw" placeholder="Enter old password">
+            {% endif %}
+
+            <button type="submit" class="reset-btn">Submit</button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

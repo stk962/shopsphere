@@ -1,0 +1,110 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<style>
+/* Center container */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 70px;
+}
+
+/* Card */
+.login-card {
+    width: 350px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Title */
+.login-card h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Input */
+.login-card input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+/* Button */
+.login-btn {
+    width: 95%;
+    padding: 10px;
+    border: none;
+    background: #27ae60;
+    color: white;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #219150;
+}
+
+/* Error */
+.error {
+    color: red;
+    margin-bottom: 10px;
+}
+
+/* Links */
+.links {
+    margin-top: 15px;
+}
+
+.links a {
+    display: block;
+    text-decoration: none;
+    color: #3498db;
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+</style>
+
+<div class="login-container">
+    <div class="login-card">
+
+        <h2>🔐 Login</h2>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form action="" method="POST">
+            {% csrf_token %}
+           
+            <label>Username:</label>
+            <input type="text" name="uname" placeholder="Enter username">
+
+            <label>Password:</label>
+            <input type="password" name="pasw" placeholder="Enter password">
+
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+
+        <div class="links">
+            <a href="{% url 'register' %}">Create an account</a>
+            <a href="{% url 'forget_pasw' %}">Forgot password?</a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

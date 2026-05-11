@@ -1,0 +1,98 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<style>
+/* Container */
+.forgot-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 70px;
+}
+
+/* Card */
+.forgot-card {
+    width: 350px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Title */
+.forgot-card h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Input */
+.forgot-card input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+/* Button */
+.forgot-btn {
+    width: 95%;
+    padding: 10px;
+    border: none;
+    background: #e67e22;
+    color: white;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.forgot-btn:hover {
+    background: #cf711f;
+}
+
+/* Error */
+.error {
+    color: red;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Label */
+label {
+    display: block;
+    text-align: left;
+    margin-left: 15px;
+    font-weight: bold;
+}
+</style>
+
+<div class="forgot-container">
+    <div class="forgot-card">
+
+        <h2>🔑 Forgot Password</h2>
+
+        {% if error %}
+            <p class="error">
+                Username does not exist! Please enter a valid username.
+            </p>
+        {% endif %}
+
+        <form action="" method="POST">
+            {% csrf_token %}
+
+            <label>Username:</label>
+            <input type="text" name="uname" placeholder="Enter your username">
+
+            <button type="submit" class="forgot-btn">
+                Submit
+            </button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

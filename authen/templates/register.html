@@ -1,0 +1,123 @@
+
+
+
+
+{% extends 'main.html' %}
+
+{% block content %}
+
+<style>
+/* Container */
+.register-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+}
+
+/* Card */
+.register-card {
+    width: 400px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Title */
+.register-card h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Input */
+.register-card input {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+/* Button */
+.register-btn {
+    width: 95%;
+    padding: 10px;
+    border: none;
+    background: #3498db;
+    color: white;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-btn:hover {
+    background: #2c80b4;
+}
+
+/* Labels */
+label {
+    display: block;
+    text-align: left;
+    margin-left: 15px;
+    font-weight: bold;
+}
+
+/* Error */
+.error {
+    color: red;
+    margin-bottom: 10px;
+}
+
+/* Success / Info */
+.info {
+    color: green;
+    margin-bottom: 10px;
+}
+</style>
+
+<div class="register-container">
+    <div class="register-card">
+
+        <h2>📝 Register</h2>
+
+        {% if error %}
+            <p class="error">Username already taken!</p>
+        {% endif %}
+
+        {% if pass %}
+            <h2>The password should be combination and min 8 char...!</h2>
+        {% endif %}
+
+        {% if pasw %}
+            <p class="info">{{ pasw }}</p>
+        {% endif %}
+
+        <form action="" method="POST">
+            {% csrf_token %}
+
+            <label>First Name:</label>
+            <input type="text" name="fname" placeholder="Enter first name">
+
+            <label>Last Name:</label>
+            <input type="text" name="lname" placeholder="Enter last name">
+
+            <label>Email:</label>
+            <input type="email" name="email" placeholder="Enter email">
+
+            <label>Username:</label>
+            <input type="text" name="uname" placeholder="Choose username">
+
+            <label>Password:</label>
+            <input type="password" name="pasw" placeholder="Create password">
+
+            <button type="submit" class="register-btn">Register</button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

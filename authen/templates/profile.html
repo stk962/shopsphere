@@ -1,0 +1,103 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<style>
+/* Center container */
+.profile-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+}
+
+/* Card */
+.profile-card {
+    width: 350px;
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Title */
+.profile-card h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Info */
+.profile-info {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.profile-info p {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+/* Labels */
+.label {
+    font-weight: bold;
+    color: #555;
+}
+
+/* Buttons */
+.btn {
+    display: block;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 25px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Button colors */
+.btn-reset {
+    background: #3498db;
+}
+.btn-update {
+    background: #27ae60;
+}
+.btn-logout {
+    background: #e74c3c;
+}
+
+/* Hover */
+.btn:hover {
+    opacity: 0.85;
+}
+</style>
+
+<div class="profile-container">
+    <div class="profile-card">
+
+        <h2>👤 Profile</h2>
+
+        <div class="profile-info">
+            <p><span class="label">First Name:</span> {{ request.user.first_name }}</p>
+            <p><span class="label">Last Name:</span> {{ request.user.last_name }}</p>
+            <p><span class="label">Email:</span> {{ request.user.email }}</p>
+            <p><span class="label">Username:</span> {{ request.user.username }}</p>
+        </div>
+
+        <a href="{% url 'reset' %}" class="btn btn-reset">
+            Reset Password
+        </a>
+
+        <a href="{% url 'update' %}" class="btn btn-update">
+            Update Profile
+        </a>
+
+        <a href="{% url 'logout_' %}" class="btn btn-logout">
+            Logout
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}
